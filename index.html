@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Expense Tracker</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:#222;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      width:100%;
+      background:#6d28d9;
+      color:white;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    .menu{
+      display:flex;
+      gap:25px;
+    }
+
+    .menu a{
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+    }
+
+    .menu a:hover{
+      color:#ddd;
+    }
+
+    /* HERO SECTION */
+
+    .hero{
+      width:100%;
+      min-height:90vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:50px 8%;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .hero-left{
+      flex:1;
+      min-width:300px;
+    }
+
+    .hero-left h1{
+      font-size:55px;
+      margin-bottom:20px;
+      color:#6d28d9;
+    }
+
+    .hero-left p{
+      font-size:18px;
+      line-height:1.7;
+      margin-bottom:30px;
+      color:#555;
+    }
+
+    .hero-left button{
+      padding:14px 30px;
+      border:none;
+      background:#6d28d9;
+      color:white;
+      font-size:16px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+
+    .hero-left button:hover{
+      background:#5b21b6;
+    }
+
+    /* CARD */
+
+    .tracker-card{
+      flex:1;
+      min-width:320px;
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .tracker-card h2{
+      text-align:center;
+      margin-bottom:25px;
+      color:#6d28d9;
+    }
+
+    .input-group{
+      margin-bottom:18px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+    }
+
+    .input-group input,
+    .input-group select{
+      width:100%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      font-size:15px;
+      outline:none;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus{
+      border-color:#6d28d9;
+    }
+
+    .add-btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      background:#6d28d9;
+      color:white;
+      border-radius:10px;
+      font-size:16px;
+      cursor:pointer;
+      margin-top:10px;
+    }
+
+    .add-btn:hover{
+      background:#5b21b6;
+    }
+
+    /* TOTAL SECTION */
+
+    .totals{
+      margin-top:25px;
+      background:#f3f0ff;
+      padding:20px;
+      border-radius:15px;
+    }
+
+    .totals p{
+      margin:12px 0;
+      font-size:16px;
+      font-weight:bold;
+    }
+
+    /* TABLE */
+
+    .table-section{
+      width:100%;
+      padding:50px 8%;
+    }
+
+    .table-section h2{
+      margin-bottom:20px;
+      color:#6d28d9;
+      text-align:center;
+      font-size:35px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:white;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    thead{
+      background:#6d28d9;
+      color:white;
+    }
+
+    th, td{
+      padding:18px;
+      text-align:center;
+    }
+
+    tbody tr:nth-child(even){
+      background:#f8f8f8;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#6d28d9;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:50px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero-left h1{
+        font-size:40px;
+      }
+
+      .navbar{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .menu{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <div class="navbar">
+
+    <div class="logo">
+      ExpenseTracker
+    </div>
+
+    <div class="menu">
+      <a href="#">Home</a>
+      <a href="#">Tracker</a>
+      <a href="#">Expenses</a>
+      <a href="#">Contact</a>
+    </div>
+
+  </div>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+
+    <div class="hero-left">
+
+      <h1>Track Your Daily Expenses Easily</h1>
+
+      <p>
+        Manage your tea, snacks, food, dress,
+        and other daily spending in one place.
+        Monitor category totals and overall
+        expenses professionally.
+      </p>
+
+      <button>
+        Start Tracking
+      </button>
+
+    </div>
+
+    <!-- TRACKER CARD -->
+
+    <div class="tracker-card">
+
+      <h2>Daily Expense Tracker</h2>
+
+      <div class="input-group">
+        <label>Product Name</label>
+        <input type="text" id="productName" placeholder="Enter product">
+      </div>
+
+      <div class="input-group">
+        <label>Category</label>
+
+        <select id="category">
+          <option value="Tea">Tea</option>
+          <option value="Snacks">Snacks</option>
+          <option value="Food">Food</option>
+          <option value="Dress">Dress</option>
+          <option value="Others">Others</option>
+        </select>
+
+      </div>
+
+      <div class="input-group">
+        <label>Amount</label>
+        <input type="number" id="amount" placeholder="Enter amount">
+      </div>
+
+      <button class="add-btn" onclick="addExpense()">
+        Add Expense
+      </button>
+
+      <!-- TOTALS -->
+
+      <div class="totals">
+
+        <p>Tea Total : ₹<span id="teaTotal">0</span></p>
+
+        <p>Snacks Total : ₹<span id="snacksTotal">0</span></p>
+
+        <p>Food Total : ₹<span id="foodTotal">0</span></p>
+
+        <p>Dress Total : ₹<span id="dressTotal">0</span></p>
+
+        <p>Others Total : ₹<span id="othersTotal">0</span></p>
+
+        <hr style="margin:15px 0;">
+
+        <p>
+          Overall Total :
+          ₹<span id="overallTotal">0</span>
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TABLE SECTION -->
+
+  <section class="table-section">
+
+    <h2>Expense History</h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Amount</th>
+        </tr>
+
+      </thead>
+
+      <tbody id="expenseTable">
+
+      </tbody>
+
+    </table>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Daily Expense Tracker Website
+  </footer>
+
+  <script>
+
+    let teaTotal = 0;
+    let snacksTotal = 0;
+    let foodTotal = 0;
+    let dressTotal = 0;
+    let othersTotal = 0;
+
+    function addExpense(){
+
+      let productName =
+        document.getElementById("productName").value;
+
+      let category =
+        document.getElementById("category").value;
+
+      let amount =
+        Number(document.getElementById("amount").value);
+
+      if(productName === "" || amount <= 0){
+
+        alert("Please enter valid details");
+        return;
+      }
+
+      // ADD TABLE ROW
+
+      let table =
+        document.getElementById("expenseTable");
+
+      let row =
+        document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${productName}</td>
+        <td>${category}</td>
+        <td>₹${amount}</td>
+      `;
+
+      table.appendChild(row);
+
+      // CATEGORY TOTALS
+
+      if(category === "Tea"){
+
+        teaTotal += amount;
+        document.getElementById("teaTotal").innerHTML =
+          teaTotal;
+      }
+
+      else if(category === "Snacks"){
+
+        snacksTotal += amount;
+        document.getElementById("snacksTotal").innerHTML =
+          snacksTotal;
+      }
+
+      else if(category === "Food"){
+
+        foodTotal += amount;
+        document.getElementById("foodTotal").innerHTML =
+          foodTotal;
+      }
+
+      else if(category === "Dress"){
+
+        dressTotal += amount;
+        document.getElementById("dressTotal").innerHTML =
+          dressTotal;
+      }
+
+      else{
+
+        othersTotal += amount;
+        document.getElementById("othersTotal").innerHTML =
+          othersTotal;
+      }
+
+      // OVERALL TOTAL
+
+      let overall =
+        teaTotal +
+        snacksTotal +
+        foodTotal +
+        dressTotal +
+        othersTotal;
+
+      document.getElementById("overallTotal").innerHTML =
+        overall;
+
+      // CLEAR INPUTS
+
+      document.getElementById("productName").value = "";
+      document.getElementById("amount").value = "";
+
+    }
+
+  </script>
+
+</body>
+</html>
